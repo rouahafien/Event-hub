@@ -1,0 +1,21 @@
+<header class="header">
+  <a class="brand" routerLink="/">Event<span>Hub</span></a>
+  <nav>
+    <a routerLink="/evenements" routerLinkActive="active">Événements</a>
+    @if (session.estConnecte()) {
+      <a routerLink="/mes-reservations" routerLinkActive="active">
+        Mes réservations
+        <span class="counter">
+          {{ reservations.pourUtilisateur(session.utilisateur()!.email).length }}
+        </span>
+      </a>
+      @if (session.role() === 'organisateur') {
+        <a routerLink="/organisateur/nouveau" routerLinkActive="active">Nouvel événement</a>
+      }
+      <span class="user">{{ session.utilisateur()!.nom }}</span>
+      <button type="button" class="logout" (click)="deconnecter()">Déconnexion</button>
+    } @else {
+      <a routerLink="/connexion" routerLinkActive="active">Connexion</a>
+    }
+  </nav>
+</header>

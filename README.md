@@ -1,59 +1,43 @@
-# Eventhub
+# EventHub
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Application Angular 22 standalone pour la gestion des événements des clubs étudiants.
 
-## Development server
-
-To start a local development server, run:
+## Commandes
 
 ```bash
-ng serve
+npm install
+npm start
+npm run build
+npm test -- --watch=false
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Après démarrage, ouvrir `http://localhost:4200/`.
 
-## Code scaffolding
+## Comptes de démonstration
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Identifiant | Mot de passe | Rôle |
+|---|---|---|
+| etudiant@iset.tn | etudiant123 | Étudiant |
+| club@iset.tn | club123 | Organisateur |
 
-```bash
-ng generate component component-name
-```
+## Exigences réalisées dans cette étape
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- EF-01 : structure générale, en-tête, pied de page différé
+- EF-02 : liste des événements, cartes standalone, favoris
+- EF-03 : recherche, filtres, tri, pipes personnalisés
+- EF-04 : détail routé avec liaison des paramètres
+- EF-09 : page introuvable
 
-```bash
-ng generate --help
-```
+## Partie 1 — Modèles et données
 
-## Building
+- interfaces `Evenement`, `Reservation` et `Utilisateur`
+- catégories d’événements
+- huit événements initiaux
+- cas particuliers : événement complet, une seule place restante, événement passé
 
-To build the project run:
+## Partie 2 — Architecture
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- dossiers `modeles`, `donnees`, `services`, `pipes`, `composants` et `pages`
+- composants standalone d’en-tête, pied de page et carte
+- layout principal avec `router-outlet`
+- routes principales préparées pour le lazy loading
