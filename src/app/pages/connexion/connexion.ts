@@ -1,7 +1,35 @@
-import { Component } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
+import { ReactiveFormsModule, FormControl, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { Session } from '../../services/session';
 
 @Component({
-  template: `<section class="page"><h1>Connexion</h1><p>Le formulaire sera ajouté dans la prochaine étape.</p></section>`,
-  styles: `.page{max-width:1180px;margin:0 auto;padding:40px 24px}`,
+  selector: 'app-connexion',
+  standalone: true,
+  imports: [ReactiveFormsModule],
+  templateUrl: './connexion.html',
+  styleUrl: './connexion.css'
 })
-export class Connexion {}
+export class Connexion {
+  retour = input<string>();
+  private session = inject(Session);
+  private router = inject(Router);
+  erreur = false;
+  formulaire = new FormGroup({
+    email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
+    motDePasse: new FormControl('', { nonNullable: true, validators: [Validators.required] })
+  });
+
+  soumettre(): void {
+    if (this.formulaire.invalid) {
+      this.formulaire.markAllAsTouched();
+      return;
+    }
+    const valeur = this.formulaire.getRawValue();
+    if (this.session.connecter(valeur.email, valeur.motDePasse)) {
+      this.router.navigateByUrl(this.retour() || '/evenements');
+    } else {
+      this.erreur = true;
+    }
+  }
+}
