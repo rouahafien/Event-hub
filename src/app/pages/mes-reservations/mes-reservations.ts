@@ -1,7 +1,25 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { Reservations } from '../../services/reservations';
+import { Evenements } from '../../services/evenements';
 
 @Component({
-  template: `<section class="page"><h1>Mes réservations</h1><p>Vous n’avez aucune réservation.</p></section>`,
-  styles: `.page{max-width:1180px;margin:0 auto;padding:40px 24px}`,
+  selector: 'app-mes-reservations',
+  standalone: true,
+  imports: [DatePipe, RouterLink],
+  templateUrl: './mes-reservations.html',
+  styleUrl: './mes-reservations.css'
 })
-export class MesReservations {}
+export class MesReservations {
+  reservations = inject(Reservations);
+  evenements = inject(Evenements);
+
+  evenementTitre(id: number): string {
+    return this.evenements.parId(id)?.titre ?? 'Événement supprimé';
+  }
+
+  evenementDate(id: number): Date | null {
+    return this.evenements.parId(id)?.date ?? null;
+  }
+}
