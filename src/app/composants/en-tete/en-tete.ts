@@ -5,15 +5,12 @@ import { Reservations } from '../../services/reservations';
 
 @Component({
   selector: 'app-en-tete',
+  standalone: true,
   imports: [RouterLink, RouterLinkActive],
   templateUrl: './en-tete.html',
-  styleUrl: './en-tete.css',
+  styleUrl: './en-tete.css'
 })
 export class EnTete {
-  readonly session = inject(Session);
-  readonly reservations = inject(Reservations);
-
-  deconnecter(): void {
-    this.session.deconnecter();
-  }
+  session = inject(Session);
+  reservations = inject(Reservations);
 }

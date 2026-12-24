@@ -1,11 +1,13 @@
 <div class="app-shell">
   <app-en-tete />
-  <main class="content">
+  <main class="contenu-principal">
     <router-outlet />
   </main>
   @defer (on viewport) {
     <app-pied-page />
   } @placeholder {
-    <div class="footer-placeholder"></div>
+    <div class="pied-placeholder"></div>
+  } @loading {
+    <div class="pied-chargement">Chargement du pied de page…</div>
   }
 </div>
