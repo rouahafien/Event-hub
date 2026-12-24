@@ -4,18 +4,28 @@ import { Evenement } from '../modeles/evenement';
 
 @Injectable({ providedIn: 'root' })
 export class Evenements {
-  private readonly _evenements = signal<Evenement[]>(EVENEMENTS_INITIAUX.map((e) => ({ ...e })));
-  readonly evenements = this._evenements.asReadonly();
+  private evenementsSignal = signal<Evenement[]>(EVENEMENTS_INITIAUX);
+  readonly evenements = this.evenementsSignal.asReadonly();
 
-  obtenir(id: number): Evenement | undefined {
-    return this._evenements().find((evenement) => evenement.id === id);
+  parId(id: number): Evenement | undefined {
+    return this.evenementsSignal().find(evenement => evenement.id === id);
   }
 
-  mettreAJourPlaces(id: number, placesReservees: number): void {
-    this._evenements.update((evenements) =>
-      evenements.map((evenement) =>
-        evenement.id === id ? { ...evenement, placesReservees } : evenement,
-      ),
-    );
+  ajouter(evenement: Evenement): void {
+    this.evenementsSignal.update(liste => [...liste, evenement]);
+  }
+
+  reserverPlaces(id: number, nb: number): void {
+    this.evenementsSignal.update(liste =>
+      liste.map(evenement => evenement.id === id
+        ? { ...evenement, placesReservees: evenement.placesReservees + nb }
+        : evenement));
+  }
+
+  libererPlaces(id: number, nb: number): void {
+    this.evenementsSignal.update(liste =>
+      liste.map(evenement => evenement.id === id
+        ? { ...evenement, placesReservees: Math.max(0, evenement.placesReservees - nb) }
+        : evenement));
   }
 }
