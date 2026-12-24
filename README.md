@@ -1,43 +1,45 @@
 # EventHub
 
-Application Angular 22 standalone pour la gestion des événements des clubs étudiants.
+Application Angular 22 standalone pour consulter les événements des clubs ISET Radès, réserver des places et publier des événements.
 
-## Commandes
+## Lancement
 
 ```bash
 npm install
 npm start
-npm run build
-npm test -- --watch=false
 ```
 
-Après démarrage, ouvrir `http://localhost:4200/`.
+Ouvrir `http://localhost:4200/`.
 
 ## Comptes de démonstration
 
-| Identifiant | Mot de passe | Rôle |
+| Compte | Mot de passe | Rôle |
 |---|---|---|
 | etudiant@iset.tn | etudiant123 | Étudiant |
 | club@iset.tn | club123 | Organisateur |
 
-## Exigences réalisées dans cette étape
+## Exigences réalisées
 
-- EF-01 : structure générale, en-tête, pied de page différé
-- EF-02 : liste des événements, cartes standalone, favoris
-- EF-03 : recherche, filtres, tri, pipes personnalisés
-- EF-04 : détail routé avec liaison des paramètres
-- EF-09 : page introuvable
+- EF-01 : en-tête, navigation, pied de page différé — réalisé
+- EF-02 : liste, cartes, badges, favoris et événements terminés — réalisé
+- EF-03 : recherche, filtres, tri et trois pipes personnalisés — réalisé
+- EF-04 : détail, paramètres de route et places disponibles — réalisé
+- EF-05 : connexion, authGuard et organisateurGuard — réalisé
+- EF-06 : formulaire réactif et réservation — réalisé
+- EF-07 : réservations personnelles et annulation — réalisé
+- EF-08 : création d'événement par l'organisateur — réalisé
+- EF-09 : page 404 — réalisé
+- EF-10 : persistance localStorage des réservations — réalisé
 
-## Partie 1 — Modèles et données
+## Difficultés rencontrées
 
-- interfaces `Evenement`, `Reservation` et `Utilisateur`
-- catégories d’événements
-- huit événements initiaux
-- cas particuliers : événement complet, une seule place restante, événement passé
+Les paramètres de route sont lus avec les entrées de composant, ce qui nécessite `withComponentInputBinding()` dans la configuration du routeur. Les données initiales restent disponibles en mémoire et les réservations sont conservées dans `localStorage` lorsqu'il est disponible.
 
-## Partie 2 — Architecture
+## Notes de soutenance
 
-- dossiers `modeles`, `donnees`, `services`, `pipes`, `composants` et `pages`
-- composants standalone d’en-tête, pied de page et carte
-- layout principal avec `router-outlet`
-- routes principales préparées pour le lazy loading
+- **`track` dans `@for`** : il permet à Angular d'associer chaque élément rendu à une identité stable. Une mauvaise clé peut réutiliser un DOM avec les mauvaises données.
+- **Pipe pur** : il ne doit ni modifier son entrée ni avoir d'effets externes. Angular peut alors mettre en cache ses résultats.
+- **`withComponentInputBinding()`** : il transforme un paramètre de route en entrée du composant. Ici, `id = input.required<string>()` reçoit directement `:id`.
+- **Garde de route** : `authGuard` améliore l'expérience mais ne sécurise pas les données seules. Une vraie application doit vérifier les permissions côté serveur.
+- **`inject()` et portée** : l'injection récupère une dépendance gérée par Angular. Avec `providedIn: 'root'`, le service est partagé dans toute l'application.
+- **`computed()` et `effect()`** : `computed()` dérive une valeur mémorisée; `effect()` exécute une réaction comme la synchronisation localStorage.
