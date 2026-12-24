@@ -1,0 +1,39 @@
+<main class="nouvel-evenement">
+  <h1>Publier un nouvel événement</h1>
+  <form [formGroup]="formulaire" (ngSubmit)="soumettre()">
+    <label>Titre
+      <input formControlName="titre">
+      @if (formulaire.controls.titre.invalid && formulaire.controls.titre.touched) { <small>Entre 5 et 60 caractères.</small> }
+    </label>
+    <label>Description
+      <textarea formControlName="description" rows="4"></textarea>
+      @if (formulaire.controls.description.invalid && formulaire.controls.description.touched) { <small>Au moins 20 caractères.</small> }
+    </label>
+    <label>Catégorie
+      <select formControlName="categorie">
+        <option value="atelier">Atelier</option>
+        <option value="conference">Conférence</option>
+        <option value="competition">Compétition</option>
+        <option value="sortie">Sortie</option>
+      </select>
+    </label>
+    <label>Club
+      <input formControlName="club">
+      @if (formulaire.controls.club.invalid && formulaire.controls.club.touched) { <small>Le club est obligatoire.</small> }
+    </label>
+    <label>Lieu
+      <input formControlName="lieu">
+      @if (formulaire.controls.lieu.invalid && formulaire.controls.lieu.touched) { <small>Le lieu est obligatoire.</small> }
+    </label>
+    <label>Date et heure
+      <input type="datetime-local" formControlName="date">
+      @if (formulaire.controls.date.invalid && formulaire.controls.date.touched) { <small>Choisissez une date future.</small> }
+    </label>
+    <label>Capacité
+      <input type="number" formControlName="capacite" min="5">
+      @if (formulaire.controls.capacite.invalid && formulaire.controls.capacite.touched) { <small>Un nombre entier d’au moins 5 places.</small> }
+    </label>
+    <label class="case"><input type="checkbox" formControlName="gratuit"> Événement gratuit</label>
+    <button type="submit" [disabled]="formulaire.invalid">Publier</button>
+  </form>
+</main>

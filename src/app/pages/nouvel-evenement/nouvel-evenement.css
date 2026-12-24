@@ -1,0 +1,3 @@
+.nouvel-evenement { width: 90%; max-width: 700px; margin: 32px auto; } form { display: grid; gap: 14px; padding: 20px; border: 1px solid #dce3ea; border-radius: 10px; }
+label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; } input, textarea, select { box-sizing: border-box; border: 1px solid #bcc8d2; border-radius: 6px; padding: 9px; font: inherit; } .case { flex-direction: row; align-items: center; }
+small { color: #a33a3a; } button { width: fit-content; border: 0; border-radius: 6px; padding: 10px 14px; background: #16324f; color: white; font-weight: 800; } button:disabled { opacity: .45; cursor: not-allowed; }
