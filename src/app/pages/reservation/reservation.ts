@@ -1,7 +1,71 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject, input, OnInit, signal } from '@angular/core';
+import { ReactiveFormsModule, FormControl, FormGroup, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { Evenements } from '../../services/evenements';
+import { Reservations } from '../../services/reservations';
+import { Session } from '../../services/session';
+import { nomComplet } from '../../validateurs/nom-complet';
+import { placesDisponibles } from '../../validateurs/places-disponibles';
 
 @Component({
-  template: `<section class="page"><h1>Réservation</h1><p>Le formulaire sera ajouté dans la prochaine étape.</p></section>`,
-  styles: `.page{max-width:1180px;margin:0 auto;padding:40px 24px}`,
+  selector: 'app-reservation',
+  standalone: true,
+  imports: [ReactiveFormsModule, RouterLink],
+  templateUrl: './reservation.html',
+  styleUrl: './reservation.css'
 })
-export class Reservation {}
+export class Reservation implements OnInit {
+  id = input.required<string>();
+  evenements = inject(Evenements);
+  reservations = inject(Reservations);
+  session = inject(Session);
+  confirmation = signal(false);
+  evenement = computed(() => this.evenements.parId(Number(this.id())));
+
+  formulaire = new FormGroup({
+    nomComplet: new FormControl('', { nonNullable: true, validators: [Validators.required, nomComplet()] }),
+    telephone: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.pattern(/^\d{8}$/)] }),
+    nbPlaces: new FormControl(1, { nonNullable: true, validators: [Validators.required, Validators.min(1), Validators.max(4)] }),
+    reglement: new FormControl(false, { nonNullable: true, validators: [Validators.requiredTrue] })
+  });
+
+  constructor() {
+    this.formulaire.controls.nomComplet.setValue(this.session.utilisateur()?.nom ?? '');
+  }
+
+  ngOnInit(): void {
+    this.placerValidateurPlaces();
+  }
+
+  soumettre(): void {
+    if (this.formulaire.invalid) {
+      this.formulaire.markAllAsTouched();
+      return;
+    }
+    const evenement = this.evenement();
+    if (!evenement) return;
+    const nbPlaces = this.formulaire.controls.nbPlaces.value;
+    const reservation = {
+      id: Date.now(),
+      evenementId: evenement.id,
+      email: this.session.utilisateur()?.email ?? '',
+      nbPlaces,
+      telephone: this.formulaire.controls.telephone.value,
+      dateReservation: new Date()
+    };
+    this.evenements.reserverPlaces(evenement.id, nbPlaces);
+    this.reservations.ajouter(reservation);
+    this.confirmation.set(true);
+  }
+
+  placerValidateurPlaces(): void {
+    const evenement = this.evenement();
+    if (evenement) {
+      this.formulaire.controls.nbPlaces.setValidators([
+        Validators.required, Validators.min(1), Validators.max(4),
+        placesDisponibles(evenement.capacite - evenement.placesReservees)
+      ]);
+      this.formulaire.controls.nbPlaces.updateValueAndValidity();
+    }
+  }
+}

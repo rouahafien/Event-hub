@@ -1,0 +1,43 @@
+<main class="reservation-page">
+  @if (evenement(); as evenement) {
+    @if (confirmation()) {
+      <section class="confirmation">
+        <h1>Réservation confirmée</h1>
+        <p>Vos places pour « {{ evenement.titre }} » ont été enregistrées.</p>
+        <a routerLink="/mes-reservations">Voir mes réservations</a>
+      </section>
+    } @else {
+      <h1>Réserver : {{ evenement.titre }}</h1>
+      <form [formGroup]="formulaire" (ngSubmit)="placerValidateurPlaces(); soumettre()">
+        <label>Nom complet
+          <input formControlName="nomComplet">
+          @if (formulaire.controls.nomComplet.invalid && formulaire.controls.nomComplet.touched) {
+            <small>Saisissez au moins deux mots.</small>
+          }
+        </label>
+        <label>Téléphone
+          <input formControlName="telephone" inputmode="numeric">
+          @if (formulaire.controls.telephone.invalid && formulaire.controls.telephone.touched) {
+            <small>Le téléphone doit contenir 8 chiffres.</small>
+          }
+        </label>
+        <label>Nombre de places
+          <input type="number" formControlName="nbPlaces" min="1" max="4">
+          @if (formulaire.controls.nbPlaces.invalid && formulaire.controls.nbPlaces.touched) {
+            <small>Choisissez entre 1 et 4 places, sans dépasser les places restantes.</small>
+          }
+        </label>
+        <label class="case">
+          <input type="checkbox" formControlName="reglement">
+          J’accepte le règlement du club
+        </label>
+        @if (formulaire.controls.reglement.invalid && formulaire.controls.reglement.touched) {
+          <small>L’acceptation du règlement est obligatoire.</small>
+        }
+        <button type="submit">Confirmer la réservation</button>
+      </form>
+    }
+  } @else {
+    <h1>Événement introuvable</h1>
+  }
+</main>

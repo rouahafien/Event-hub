@@ -1,18 +1,31 @@
-import { Injectable, signal } from '@angular/core';
+import { computed, Injectable, inject, signal } from '@angular/core';
 import { Reservation } from '../modeles/reservation';
+import { Evenements } from './evenements';
+import { Session } from './session';
 
 @Injectable({ providedIn: 'root' })
 export class Reservations {
-  private readonly _reservations = signal<Reservation[]>([]);
-  readonly reservations = this._reservations.asReadonly();
+  private reservationsSignal = signal<Reservation[]>([]);
+  readonly reservations = this.reservationsSignal.asReadonly();
+  private session = inject(Session);
+  private evenements = inject(Evenements);
 
-  pourUtilisateur(email: string): Reservation[] {
-    return this._reservations().filter((reservation) => reservation.email === email);
+  readonly reservationsUtilisateur = computed(() => {
+    const email = this.session.utilisateur()?.email;
+    return email
+      ? this.reservationsSignal().filter(reservation => reservation.email === email)
+      : [];
+  });
+  readonly nombreReservations = computed(() => this.reservationsUtilisateur().length);
+
+  ajouter(reservation: Reservation): void {
+    this.reservationsSignal.update(liste => [...liste, reservation]);
   }
 
-  estInscrit(evenementId: number, email: string): boolean {
-    return this._reservations().some(
-      (reservation) => reservation.evenementId === evenementId && reservation.email === email,
-    );
+  annuler(id: number): void {
+    const reservation = this.reservationsSignal().find(item => item.id === id);
+    if (!reservation) return;
+    this.reservationsSignal.update(liste => liste.filter(item => item.id !== id));
+    this.evenements.libererPlaces(reservation.evenementId, reservation.nbPlaces);
   }
 }
