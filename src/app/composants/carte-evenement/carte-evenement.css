@@ -1,16 +1,8 @@
-.card { background: white; border: 1px solid #e8ebf2; border-radius: 14px; padding: 20px; box-shadow: 0 8px 28px rgba(35,43,71,.06); display: flex; flex-direction: column; min-height: 260px; }
-.card.termine { opacity: .58; }
-.card-top { display: flex; justify-content: space-between; min-height: 28px; }
-.badge { border-radius: 999px; padding: 5px 10px; font-size: .78rem; font-weight: 800; }
-.atelier { background: #e8efff; color: #4261d8; }
-.conference { background: #eee7ff; color: #7751c8; }
-.competition { background: #ffe8df; color: #c95c38; }
-.sortie { background: #dcf4ea; color: #258263; }
-.finished { color: #697187; font-weight: 800; }
-h2 { margin: 18px 0 6px; font-size: 1.15rem; }
-.club { color: #566176; font-weight: 700; margin: 0 0 14px; }
-.meta { color: #747d91; margin: 4px 0; }
-.card-bottom { margin-top: auto; padding-top: 18px; display: flex; justify-content: space-between; align-items: end; gap: 12px; }
-.actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-button { border: 0; background: #eef1ff; color: #4d5ed8; border-radius: 8px; padding: 7px 9px; cursor: pointer; }
-a { color: #172033; font-weight: 800; }
+.card { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; padding: 18px; border: 1px solid #dce3ea; border-radius: 10px; background: white; }
+.card.passe { background: #edf0f2; color: #747b82; }
+.card-top { display: flex; justify-content: space-between; align-items: center; }
+.termine { color: #9a2d2d; font-weight: 800; }
+h3 { margin: 14px 0 4px; color: #16324f; } .passe h3 { color: #747b82; }
+.club { font-weight: 700; } p { margin: 5px 0; } .prix { color: #8a5a12; }
+.actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 14px; }
+.actions a { color: #16324f; font-weight: 700; } button { border: 0; border-radius: 6px; background: #e9a23b; color: #16324f; padding: 8px; cursor: pointer; }

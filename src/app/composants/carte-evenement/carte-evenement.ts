@@ -2,22 +2,20 @@ import { Component, input, output } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Evenement } from '../../modeles/evenement';
+import { BadgeCategorie } from '../badge-categorie/badge-categorie';
 
 @Component({
   selector: 'app-carte-evenement',
-  imports: [DatePipe, RouterLink],
+  standalone: true,
+  imports: [DatePipe, RouterLink, BadgeCategorie],
   templateUrl: './carte-evenement.html',
-  styleUrl: './carte-evenement.css',
+  styleUrl: './carte-evenement.css'
 })
 export class CarteEvenement {
-  readonly evenement = input.required<Evenement>();
-  readonly ajouterFavori = output<Evenement>();
+  evenement = input.required<Evenement>();
+  ajouterFavori = output<number>();
 
-  estPasse(evenement: Evenement): boolean {
-    return evenement.date.getTime() < Date.now();
-  }
-
-  ajouterAuxFavoris(): void {
-    this.ajouterFavori.emit(this.evenement());
+  estPasse(): boolean {
+    return this.evenement().date.getTime() < Date.now();
   }
 }

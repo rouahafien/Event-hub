@@ -2,26 +2,25 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CarteEvenement } from '../../composants/carte-evenement/carte-evenement';
 import { Evenements } from '../../services/evenements';
-import { Evenement } from '../../modeles/evenement';
-import { FiltreEvenements } from '../../pipes/filtre-evenements';
-import { TriEvenements } from '../../pipes/tri-evenements';
+import { FiltreEvenementsPipe } from '../../pipes/filtre-evenements';
+import { TriEvenementsPipe } from '../../pipes/tri-evenements';
+import { Categorie } from '../../modeles/evenement';
 
 @Component({
   selector: 'app-liste',
-  imports: [FormsModule, CarteEvenement, FiltreEvenements, TriEvenements],
+  standalone: true,
+  imports: [FormsModule, CarteEvenement, FiltreEvenementsPipe, TriEvenementsPipe],
   templateUrl: './liste.html',
-  styleUrl: './liste.css',
+  styleUrl: './liste.css'
 })
 export class Liste {
-  readonly evenements = inject(Evenements);
+  evenements = inject(Evenements).evenements;
   recherche = '';
-  categorie = 'toutes';
-  tri: 'date-asc' | 'date-desc' | 'places' = 'date-asc';
-  readonly favoris = signal<Evenement[]>([]);
+  categorie: Categorie | 'toutes' = 'toutes';
+  tri: 'dateAsc' | 'dateDesc' | 'places' = 'dateAsc';
+  favoris = signal<number[]>([]);
 
-  ajouterFavori(evenement: Evenement): void {
-    if (!this.favoris().some((favori) => favori.id === evenement.id)) {
-      this.favoris.update((favoris) => [...favoris, evenement]);
-    }
+  ajouterFavori(id: number): void {
+    this.favoris.update(liste => liste.includes(id) ? liste : [...liste, id]);
   }
 }
