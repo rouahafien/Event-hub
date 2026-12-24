@@ -1,11 +1,11 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
-@Pipe({ name: 'etatPlaces', pure: true })
-export class EtatPlaces implements PipeTransform {
-  transform(placesRestantes: number, seuil = 5): string {
-    if (placesRestantes <= 0) return 'Complet';
-    if (placesRestantes === 1) return 'Dernière place !';
-    if (placesRestantes < seuil) return `Plus que ${placesRestantes} places`;
-    return `${placesRestantes} places disponibles`;
+@Pipe({ name: 'etatPlaces', standalone: true })
+export class EtatPlacesPipe implements PipeTransform {
+  transform(restantes: number, seuil: number = 5): string {
+    if (restantes <= 0) return 'Complet';
+    if (restantes === 1) return 'Dernière place !';
+    if (restantes <= seuil) return `Plus que ${restantes} places`;
+    return `${restantes} places disponibles`;
   }
 }
