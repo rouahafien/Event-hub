@@ -29,11 +29,21 @@ Ouvrir `http://localhost:4200/`.
 - EF-07 : réservations personnelles et annulation — réalisé
 - EF-08 : création d'événement par l'organisateur — réalisé
 - EF-09 : page 404 — réalisé
-- EF-10 : persistance localStorage des réservations — réalisé
+- EF-10 : persistance localStorage (session, réservations, événements créés et places réservées) — réalisé
 
 ## Difficultés rencontrées
 
 Les paramètres de route sont lus avec les entrées de composant, ce qui nécessite `withComponentInputBinding()` dans la configuration du routeur. Les données initiales restent disponibles en mémoire et les réservations sont conservées dans `localStorage` lorsqu'il est disponible.
+
+Pour repartir du jeu de données initial, supprimer les clés `eventhub_*` du localStorage.
+
+## Captures d’écran
+
+Voir le dossier `docs/`.
+
+## Comptes et données
+
+Les comptes de démonstration sont définis dans `src/app/donnees/utilisateurs.ts`.
 
 ## Notes de soutenance
 
