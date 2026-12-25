@@ -6,6 +6,10 @@
         <p>Vos places pour « {{ evenement.titre }} » ont été enregistrées.</p>
         <a routerLink="/mes-reservations">Voir mes réservations</a>
       </section>
+    } @else if (blocage()) {
+      <h1>Réservation impossible</h1>
+      <p>{{ blocage() }}</p>
+      <a [routerLink]="['/evenements', evenement.id]">Retour à l’événement</a>
     } @else {
       <h1>Réserver : {{ evenement.titre }}</h1>
       <form [formGroup]="formulaire" (ngSubmit)="placerValidateurPlaces(); soumettre()">

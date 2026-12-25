@@ -29,6 +29,17 @@ export class Reservation implements OnInit {
     reglement: new FormControl(false, { nonNullable: true, validators: [Validators.requiredTrue] })
   });
 
+  // Motif qui interdit la réservation, y compris quand l’URL est saisie à la main.
+  blocage = computed(() => {
+    const evenement = this.evenement();
+    if (!evenement) return null;
+    if (evenement.date.getTime() < Date.now()) return 'Cet événement est terminé.';
+    if (this.reservations.reservationsUtilisateur().some(r => r.evenementId === evenement.id)) {
+      return 'Vous êtes déjà inscrit à cet événement.';
+    }
+    return evenement.placesReservees >= evenement.capacite ? 'Cet événement est complet.' : null;
+  });
+
   constructor() {
     this.formulaire.controls.nomComplet.setValue(this.session.utilisateur()?.nom ?? '');
   }
@@ -43,7 +54,7 @@ export class Reservation implements OnInit {
       return;
     }
     const evenement = this.evenement();
-    if (!evenement) return;
+    if (!evenement || this.blocage()) return;
     const nbPlaces = this.formulaire.controls.nbPlaces.value;
     const reservation = {
       id: Date.now(),
