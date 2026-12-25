@@ -16,10 +16,10 @@
         <div class="barre"><span [style.width.%]="(evenement.placesReservees / evenement.capacite) * 100"></span></div>
         <small>{{ evenement.placesReservees }} / {{ evenement.capacite }} places réservées</small>
       </div>
-      @if (evenement.placesReservees < evenement.capacite && !estPasse(evenement.date)) {
+      @if (!estPasse(evenement.date)) {
         @if (dejaInscrit()) {
           <button type="button" disabled>Vous êtes déjà inscrit</button>
-        } @else {
+        } @else if (evenement.placesReservees < evenement.capacite) {
           <a class="bouton" [routerLink]="['/evenements', evenement.id, 'reserver']">Réserver</a>
         }
       }
