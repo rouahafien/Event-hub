@@ -13,6 +13,7 @@ import { BadgeCategorie } from '../badge-categorie/badge-categorie';
 })
 export class CarteEvenement {
   evenement = input.required<Evenement>();
+  peutAjouterFavori = input(false);
   ajouterFavori = output<number>();
 
   estPasse(): boolean {

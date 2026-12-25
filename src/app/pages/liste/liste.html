@@ -1,7 +1,9 @@
 <main class="liste-page">
   <div class="titre">
     <div><p class="surtitre">ISET Radès</p><h1>Événements des clubs</h1></div>
-    <span class="favoris">Favoris : {{ favoris().length }}</span>
+    @if (session.estConnecte()) {
+      <span class="favoris">Favoris : {{ favoris().length }}</span>
+    }
   </div>
 
   <section class="filtres">
@@ -27,7 +29,7 @@
   </section>
 
   @for (evenement of (evenements() | filtreEvenements:recherche:categorie | triEvenements:tri); track evenement.id) {
-    <app-carte-evenement [evenement]="evenement" (ajouterFavori)="ajouterFavori($event)" />
+    <app-carte-evenement [evenement]="evenement" [peutAjouterFavori]="session.estConnecte()" (ajouterFavori)="ajouterFavori($event)" />
   } @empty {
     <p class="aucun">Aucun événement ne correspond à votre recherche</p>
   }

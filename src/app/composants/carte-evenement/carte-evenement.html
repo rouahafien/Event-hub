@@ -10,6 +10,8 @@
   <p class="prix">{{ evenement().gratuit ? 'Gratuit' : 'Payant' }}</p>
   <div class="actions">
     <a [routerLink]="['/evenements', evenement().id]">Voir le détail</a>
-    <button type="button" (click)="ajouterFavori.emit(evenement().id)">Ajouter aux favoris</button>
+    @if (peutAjouterFavori()) {
+      <button type="button" (click)="ajouterFavori.emit(evenement().id)">Ajouter aux favoris</button>
+    }
   </div>
 </article>
