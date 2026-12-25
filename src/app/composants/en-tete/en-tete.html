@@ -14,7 +14,7 @@
   <div class="session">
     @if (session.estConnecte()) {
       <span>{{ session.utilisateur()?.nom }}</span>
-      <button type="button" (click)="session.deconnecter()">Déconnexion</button>
+      <button type="button" (click)="deconnecter()">Déconnexion</button>
     } @else {
       <a routerLink="/connexion" routerLinkActive="active">Connexion</a>
     }

@@ -1,4 +1,5 @@
 import { computed, effect, Injectable, signal } from '@angular/core';
+import { COMPTES } from '../donnees/utilisateurs';
 import { Utilisateur } from '../modeles/utilisateur';
 
 @Injectable({ providedIn: 'root' })
@@ -27,15 +28,10 @@ export class Session {
   }
 
   connecter(email: string, motDePasse: string): boolean {
-    if (email === 'etudiant@iset.tn' && motDePasse === 'etudiant123') {
-      this.utilisateurSignal.set({ email, nom: 'Étudiant ISET', role: 'etudiant' });
-      return true;
-    }
-    if (email === 'club@iset.tn' && motDePasse === 'club123') {
-      this.utilisateurSignal.set({ email, nom: 'Club ISET', role: 'organisateur' });
-      return true;
-    }
-    return false;
+    const compte = COMPTES.find(c => c.email === email && c.motDePasse === motDePasse);
+    if (!compte) return false;
+    this.utilisateurSignal.set({ email: compte.email, nom: compte.nom, role: compte.role });
+    return true;
   }
 
   deconnecter(): void {

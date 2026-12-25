@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { Session } from '../../services/session';
 import { Reservations } from '../../services/reservations';
 
@@ -13,4 +13,10 @@ import { Reservations } from '../../services/reservations';
 export class EnTete {
   session = inject(Session);
   reservations = inject(Reservations);
+  private router = inject(Router);
+
+  deconnecter(): void {
+    this.session.deconnecter();
+    this.router.navigateByUrl('/evenements');
+  }
 }
